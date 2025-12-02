@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmes Marvel</title>
+</head>
+
+<body>
+    <style>
+        body {
+    background-color: #141414;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h1 {
+    color: #e50914;
+    margin: 25px 0;
+    font-size: 32px;
+}
+
+#caixaFilmes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    padding: 20px 60px;
+}
+
+.filme {
+    background-color: #222222;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    transition: transform .2s;
+    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.filme:hover {
+    transform: scale(1.03);
+}
+
+.filme img {
+    width: 100%;
+    border-radius: 8px;
+    border-bottom: 4px solid #e50914;
+}
+
+.filme h3 {
+    color: #ffffff;
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.filme p {
+    color: #ffffff;
+    margin: 4px 0;
+}
+
+.filme span {
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+    </style>
+
+    <h1>🌟 Filmes Populares da Marvel 🌟</h1>
+
+    <div id="caixaFilmes"></div>
+
+    <script>
+        const dados = [
+            {
+                "codFilme": 1,
+                "titulo": "Vingadores: Ultimato",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 2798000000,
+                "anoLancamento": 2019,
+                "orcamento": 356000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/9/9b/Avengers_Endgame.jpg"
+            },
+            {
+                "codFilme": 2,
+                "titulo": "Pantera Negra",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 1347000000,
+                "anoLancamento": 2018,
+                "orcamento": 200000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/2/28/Black_Panther_2018.jpg"
+            },
+            {
+                "codFilme": 3,
+                "titulo": "Homem-Aranha: Sem Volta Para Casa",
+                "franquia": "Marvel Studios / Sony",
+                "valorArrecadacao": 1920000000,
+                "anoLancamento": 2021,
+                "orcamento": 200000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/00/Spider-Man_No_Way_Home_poster.jpg"
+            },
+            {
+                "codFilme": 4,
+                "titulo": "Vingadores: Guerra Infinita",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 2048000000,
+                "anoLancamento": 2018,
+                "orcamento": 325000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/9/90/Avengers_Infinity_War.jpg"
+            },
+            {
+                "codFilme": 5,
+                "titulo": "Capitão América: Guerra Civil",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 1153000000,
+                "anoLancamento": 2016,
+                "orcamento": 250000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/5/53/Captain_America_Civil_War_poster.jpg"
+            },
+            {
+                "codFilme": 6,
+                "titulo": "Homem de Ferro",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 585000000,
+                "anoLancamento": 2008,
+                "orcamento": 140000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/00/Iron_Man_poster.jpg"
+            },
+            {
+                "codFilme": 7,
+                "titulo": "Guardiões da Galáxia",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 773000000,
+                "anoLancamento": 2014,
+                "orcamento": 170000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/b/b2/Guardiansgalaxyposter.jpg"
+            },
+            {
+                "codFilme": 8,
+                "titulo": "Doutor Estranho no Multiverso da Loucura",
+                "franquia": "Marvel Studios",
+                "valorArrecadacao": 955000000,
+                "anoLancamento": 2022,
+                "orcamento": 200000000,
+                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/08/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpeg"
+            }
+        ];
+
+        const caixa = document.getElementById("caixaFilmes");
+
+        dados.forEach(filme => {
+            caixa.innerHTML += `
+                <div class="filme">
+                    <img src="${filme.linkPoster}">
+                    <h3>${filme.titulo}</h3>
+                    <p><span>Ano:</span> ${filme.anoLancamento}</p>
+                    <p><span>Franquia:</span> ${filme.franquia}</p>
+                    <p><span>Arrecadação:</span> $${filme.valorArrecadacao.toLocaleString()}</p>
+                    <p><span>Orçamento:</span> $${filme.orcamento.toLocaleString()}</p>
+                </div>
+            `;
+        });
+    </script>
+
+</body>
+</html>
