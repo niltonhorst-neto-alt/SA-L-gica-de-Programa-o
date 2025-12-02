@@ -1,166 +1,319 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filmes Marvel</title>
+<meta charset="UTF-8">
+<title>Guia Interativo de Lógica de Programação com JavaScript</title>
+<style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f3f3f3; }
+    #titulo { background: #222; color: #fff; padding: 20px; text-align: center; }
+    section { background: #8f8f8f; margin: 20px; padding: 20px; border-radius: 10px; }
+    h2 { color: #333; }
+    pre { background: #222; color: #0f0; padding: 10px; border-radius: 5px; }
+    button { padding: 10px 20px; margin-top: 10px; cursor: pointer; }
+    input { padding: 5px; }
+</style>
 </head>
-
 <body>
-    <style>
-        body {
-    background-color: #141414;
-    color: #ffffff;
-    margin: 0;
-    padding: 0;
-    text-align: center;
+    <div id="titulo">
+        <h1>Guia Interativo de Lógica de Programação com JavaScript</h1>
+    </div>
+
+<section>
+<h2>1. Variáveis e Tipos de Dados</h2>
+<p>Variáveis guardam informações. Em JavaScript existem tipos como: number, string, boolean, array, object.</p>
+
+<pre>
+let nome = "Ana";
+let idade = 20;
+let aprovado = true;
+</pre>
+
+<h3>Exemplo interativo</h3>
+<input id="nome1" placeholder="Digite seu nome">
+<button onclick="mostrarNome()">Mostrar</button>
+<p id="saida1"></p>
+
+<script>
+function mostrarNome(){
+    document.getElementById("saida1").innerText = 
+        "Olá, " + document.getElementById("nome1").value + "!";
 }
+</script>
+</section>
 
-h1 {
-    color: #e50914;
-    margin: 25px 0;
-    font-size: 32px;
+<section>
+<h2>2. Arrays</h2>
+<p>Arrays armazenam vários valores.</p>
+
+<pre>
+let frutas = ["maçã", "banana", "uva"];
+</pre>
+
+<h3>Exemplo interativo</h3>
+<button onclick="mostrarArray()">Mostrar frutas</button>
+<p id="saida2"></p>
+
+<script>
+function mostrarArray(){
+    let frutas = ["maçã", "banana", "uva"];
+    document.getElementById("saida2").innerText = frutas.join(", ");
 }
+</script>
+</section>
 
-#caixaFilmes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    padding: 20px 60px;
+<section>
+<h2>3. Operadores Matemáticos</h2>
+<p>+, –, *, /, %</p>
+
+<pre>
+let multiplicar = 10 X 5;
+</pre>
+
+<h3>Exemplo interativo</h3>
+<input id="n1" type="number"> X
+<input id="n2" type="number">
+<button onclick="multiplica()">Multiplica</button>
+<p id="saida3"></p>
+
+<script>
+function multiplica(){
+    let n1 = Number(document.getElementById("n1").value);
+    let n2 = Number(document.getElementById("n2").value);
+    document.getElementById("saida3").innerText = "Resultado: " + (n1 * n2);
 }
+</script>
+</section>
 
-.filme {
-    background-color: #222222;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: left;
-    transition: transform .2s;
-    box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.6);
+<section>
+<h2>4. Operadores Relacionais</h2>
+<p>>, &lt;, >=, <=, ==, ===</p>
+
+<pre>
+10 > 5   // true
+10 == "10"  // true
+10 === "10" // false
+</pre>
+
+<h3>Exemplo interativo</h3>
+<input id="rel1" type="number" placeholder="A">
+<input id="rel2" type="number" placeholder="B">
+<button onclick="comparar()">Comparar</button>
+<p id="saida4"></p>
+
+<script>
+function comparar(){
+    let a = Number(document.getElementById("rel1").value);
+    let b = Number(document.getElementById("rel2").value);
+    document.getElementById("saida4").innerText = a > b ? "A > B" : "A não é > B";
 }
+</script>
+</section>
 
-.filme:hover {
-    transform: scale(1.03);
+<section>
+<h2>5. Operadores Lógicos</h2>
+<p>AND (&&), OR (||), NOT (!)</p>
+
+<pre>
+true && false // false
+true || false // true
+!true // false
+</pre>
+
+<h3>Exemplo interativo</h3>
+<button onclick="logicos()">Testar</button>
+<p id="saida5"></p>
+
+<script>
+function logicos(){
+    let r = true && false;
+    document.getElementById("saida5").innerText = "true && false = " + r;
 }
+</script>
+</section>
 
-.filme img {
-    width: 100%;
-    border-radius: 8px;
-    border-bottom: 4px solid #e50914;
+<section>
+<h2>6. Estrutura Condicional IF/Else</h2>
+
+<pre>
+if(idade >= 18){
+   console.log("Maior de idade");
+}else{
+   console.log("Menor de idade");
 }
+</pre>
 
-.filme h3 {
-    color: #ffffff;
-    margin: 10px 0;
-    font-size: 19px;
+<h3>Exemplo interativo</h3>
+<input id="idade" type="number" placeholder="Idade">
+<button onclick="verificarIdade()">Verificar</button>
+<p id="saida6"></p>
+
+<script>
+function verificarIdade(){
+    let idade = Number(document.getElementById("idade").value);
+    document.getElementById("saida6").innerText =
+        idade >= 18 ? "Maior de idade" : "Menor de idade";
 }
+</script>
+</section>
 
-.filme p {
-    color: #ffffff;
-    margin: 4px 0;
+<section>
+<h2>7. Estrutura Switch/Case</h2>
+
+<pre>
+switch(dia){
+   case 1: console.log("Domingo"); break;
+   case 2: console.log("Segunda"); break;
 }
+</pre>
 
-.filme span {
-    color: #00bcd4;
-    font-weight: bold;
+<h3>Exemplo interativo</h3>
+<select id="dia">
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+</select>
+<button onclick="verDia()">Ver dia</button>
+<p id="saida7"></p>
+
+<script>
+function verDia(){
+    let d = Number(document.getElementById("dia").value);
+    let nome = "";
+    switch(d){
+        case 1: nome = "Domingo"; break;
+        case 2: nome = "Segunda"; break;
+        case 3: nome = "Terça"; break;
+        default: nome = "Outro dia";
+    }
+    document.getElementById("saida7").innerText = nome;
 }
+</script>
+</section>
 
-    </style>
+<section>
+<h2>8. Estrutura de Repetição While</h2>
 
-    <h1>🌟 Filmes Populares da Marvel 🌟</h1>
+<pre>
+let i = 1;
+while(i <= 5){
+   console.log(i);
+   i++;
+}
+</pre>
 
-    <div id="caixaFilmes"></div>
+<h3>Exemplo interativo</h3>
+<button onclick="loopWhile()">Executar While</button>
+<p id="saida8"></p>
 
-    <script>
-        const dados = [
-            {
-                "codFilme": 1,
-                "titulo": "Vingadores: Ultimato",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 2798000000,
-                "anoLancamento": 2019,
-                "orcamento": 356000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/9/9b/Avengers_Endgame.jpg"
-            },
-            {
-                "codFilme": 2,
-                "titulo": "Pantera Negra",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 1347000000,
-                "anoLancamento": 2018,
-                "orcamento": 200000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/2/28/Black_Panther_2018.jpg"
-            },
-            {
-                "codFilme": 3,
-                "titulo": "Homem-Aranha: Sem Volta Para Casa",
-                "franquia": "Marvel Studios / Sony",
-                "valorArrecadacao": 1920000000,
-                "anoLancamento": 2021,
-                "orcamento": 200000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/00/Spider-Man_No_Way_Home_poster.jpg"
-            },
-            {
-                "codFilme": 4,
-                "titulo": "Vingadores: Guerra Infinita",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 2048000000,
-                "anoLancamento": 2018,
-                "orcamento": 325000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/9/90/Avengers_Infinity_War.jpg"
-            },
-            {
-                "codFilme": 5,
-                "titulo": "Capitão América: Guerra Civil",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 1153000000,
-                "anoLancamento": 2016,
-                "orcamento": 250000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/5/53/Captain_America_Civil_War_poster.jpg"
-            },
-            {
-                "codFilme": 6,
-                "titulo": "Homem de Ferro",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 585000000,
-                "anoLancamento": 2008,
-                "orcamento": 140000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/00/Iron_Man_poster.jpg"
-            },
-            {
-                "codFilme": 7,
-                "titulo": "Guardiões da Galáxia",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 773000000,
-                "anoLancamento": 2014,
-                "orcamento": 170000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/b/b2/Guardiansgalaxyposter.jpg"
-            },
-            {
-                "codFilme": 8,
-                "titulo": "Doutor Estranho no Multiverso da Loucura",
-                "franquia": "Marvel Studios",
-                "valorArrecadacao": 955000000,
-                "anoLancamento": 2022,
-                "orcamento": 200000000,
-                "linkPoster": "https://upload.wikimedia.org/wikipedia/pt/0/08/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpeg"
-            }
-        ];
+<script>
+function loopWhile(){
+    let i = 1;
+    let txt = "";
+    while(i <= 5){
+        txt += i + " ";
+        i++;
+    }
+    document.getElementById("saida8").innerText = txt;
+}
+</script>
+</section>
 
-        const caixa = document.getElementById("caixaFilmes");
+<section>
+<h2>9. Estrutura de Repetição For</h2>
 
-        dados.forEach(filme => {
-            caixa.innerHTML += `
-                <div class="filme">
-                    <img src="${filme.linkPoster}">
-                    <h3>${filme.titulo}</h3>
-                    <p><span>Ano:</span> ${filme.anoLancamento}</p>
-                    <p><span>Franquia:</span> ${filme.franquia}</p>
-                    <p><span>Arrecadação:</span> $${filme.valorArrecadacao.toLocaleString()}</p>
-                    <p><span>Orçamento:</span> $${filme.orcamento.toLocaleString()}</p>
-                </div>
-            `;
-        });
-    </script>
+<pre>
+for(let i=0; i<5; i++){
+   console.log(i);
+}
+</pre>
 
+<h3>Exemplo interativo</h3>
+<button onclick="loopFor()">Executar For</button>
+<p id="saida9"></p>
+
+<script>
+function loopFor(){
+    let txt = "";
+    for(let i=0; i<5; i++){
+        txt += i + " ";
+    }
+    document.getElementById("saida9").innerText = txt;
+}
+</script>
+</section>
+
+<section>
+<h2>10. Estrutura de Repetição Do/While</h2>
+
+<pre>
+let i = 1;
+do{
+   console.log(i);
+   i++;
+}while(i <= 5);
+</pre>
+
+<h3>Exemplo interativo</h3>
+<button onclick="loopDo()">Executar Do/While</button>
+<p id="saida10"></p>
+
+<script>
+function loopDo(){
+    let i = 1;
+    let txt = "";
+    do{
+        txt += i + " ";
+        i++;
+    }while(i <= 5);
+    document.getElementById("saida10").innerText = txt;
+}
+</script>
+</section>
+
+<section>
+<h2>11. Estrutura ForEach</h2>
+
+<pre>
+let lista = [10,20,30];
+lista.forEach(item => console.log(item));
+</pre>
+
+<h3>Exemplo interativo</h3>
+<button onclick="mostrarForEach()">Executar ForEach</button>
+<p id="saida11"></p>
+
+<script>
+function mostrarForEach(){
+    let lista = ["A", "B", "C"];
+    let texto = "";
+    lista.forEach(l => texto += l + " ");
+    document.getElementById("saida11").innerText = texto;
+}
+</script>
+</section>
+
+<section>
+<h2>12. Funções em JavaScript</h2>
+
+<pre>
+function soma(a,b){
+   return a + b;
+}
+</pre>
+
+<h3>Exemplo interativo</h3>
+<input id="f1" type="number">
+<input id="f2" type="number">
+<button onclick="somarFuncao()">Somar</button>
+<p id="saida12"></p>
+
+<script>
+function somarFuncao(){
+    let a = Number(document.getElementById("f1").value);
+    let b = Number(document.getElementById("f2").value);
+    document.getElementById("saida12").innerText = "Resultado: " + (a+b);
+}
+</script>
+</section>
 </body>
 </html>
